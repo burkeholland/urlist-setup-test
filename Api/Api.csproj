@@ -22,6 +22,15 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <!-- Builds the TypeScript rewrite (../ts) into ts/urlist-api.js and copies it next to the Api binaries. -->
+  <Target Name="BuildTypeScript" BeforeTargets="BeforeBuild" Condition="'$(SkipTypeScriptBuild)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="../ts" Condition="!Exists('../ts/node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="../ts" />
+    <ItemGroup>
+      <None Remove="ts/**" />
+      <None Include="ts/**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
   <ItemGroup>
     <ProjectReference Include="..\Shared\Shared.csproj" />
   </ItemGroup>

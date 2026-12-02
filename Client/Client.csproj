@@ -28,6 +28,15 @@
     <_ContentIncludedByDefault Remove="Shared/ModalConfirm.razor" />
   </ItemGroup>
 
+  <!-- Builds the TypeScript rewrite (../ts) into wwwroot/ts/urlist.js, which index.html loads. -->
+  <Target Name="BuildTypeScript" BeforeTargets="BeforeBuild" Condition="'$(SkipTypeScriptBuild)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="../ts" Condition="!Exists('../ts/node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="../ts" />
+    <ItemGroup>
+      <Content Include="wwwroot/ts/**" Exclude="@(Content)" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <EditorConfigFiles Remove="D:\Users\Jon\Documents\GitHub\BlazorSWA\Client\.editorconfig" />
   </ItemGroup>

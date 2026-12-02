@@ -52,6 +52,7 @@ Once you clone the project, open the solution in the latest release of [Visual S
 - **Client**: The Blazor WebAssembly sample application
 - **Api**: A C# Azure Functions API, which the Blazor application will call
 - **Shared**: A C# class library with a shared data model between the Blazor and Functions application
+- **ts**: The TypeScript rewrite in progress (see [REWRITE_PLAN.md](REWRITE_PLAN.md)). `dotnet build` builds it automatically; run `npm ci && npm run check` in `ts/` for type-check, lint, unit tests, and build.
 
 ## Deploy to Azure Static Web Apps
 
