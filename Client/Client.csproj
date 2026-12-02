@@ -36,4 +36,9 @@
     <None Include="D:\Users\Jon\Documents\GitHub\BlazorSWA\Client\.editorconfig" />
   </ItemGroup>
 
+  <Target Name="BuildTypeScript" BeforeTargets="BeforeBuild;AssignTargetPaths" Condition="'$(SkipTypeScript)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="ts" Condition="!Exists('ts/node_modules')" />
+    <Exec Command="npm run typecheck &amp;&amp; npm run lint &amp;&amp; npm test &amp;&amp; npm run build" WorkingDirectory="ts" />
+  </Target>
+
 </Project>
